@@ -51,19 +51,23 @@ Client  -->  API Gateway (:8080)  -->  Candidate Service (:8081)  -->  H2 / Post
 mvn test
 ```
 
-### 2. Start services (default H2 file persistence)
+### 2. Configure Database (Supabase or Local PostgreSQL)
+
+`candidate-service/src/main/resources/application.yml` uses PostgreSQL directly:
+- Set `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` for **Supabase** (see `.env.example` for the exact JDBC URL format with `?sslmode=require`).
+- If those environment variables are not set, it falls back to the local PostgreSQL URL (`jdbc:postgresql://localhost:5432/recruit_crm`), which anyone can edit directly in `application.yml`.
+- Automated tests (`mvn test`) use an isolated in-memory H2 database via `application-test.yml`.
+
+### 3. Start services
 ```bash
+# Optional: start local PostgreSQL if not using Supabase
+docker compose up -d
+
 # Terminal 1
 mvn -pl candidate-service spring-boot:run
 
 # Terminal 2
 mvn -pl api-gateway spring-boot:run
-```
-
-### 3. Optional: Run with PostgreSQL
-```bash
-docker compose up -d
-mvn -pl candidate-service spring-boot:run -Dspring-boot.run.profiles=postgres
 ```
 
 ## Sample Requests (via Gateway `:8080`)

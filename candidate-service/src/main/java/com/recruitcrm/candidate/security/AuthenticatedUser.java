@@ -10,6 +10,15 @@ public record AuthenticatedUser(UUID id, String email, UserRole role) {
         return role == UserRole.ADMIN;
     }
 
+    public boolean isEnterprise() {
+        return role == UserRole.ENTERPRISE;
+    }
+
+    /** True for ADMIN or ENTERPRISE (recruiter/hiring team accounts with pipeline access). */
+    public boolean isPrivilegedRecruiter() {
+        return isAdmin() || isEnterprise();
+    }
+
     public boolean isCandidate() {
         return role == UserRole.CANDIDATE;
     }
