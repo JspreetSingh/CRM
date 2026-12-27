@@ -1,6 +1,8 @@
 # Recruit CRM — Candidate Management System
 
-A scalable, Spring Boot 3 / Java 21 candidate management application demonstrating clean layered architecture, an **API Gateway** (`Spring Cloud Gateway`), role-based access control (`ADMIN` & `CANDIDATE`), dynamic multi-criteria search & filtering, input validation, soft deletes, optimistic locking, and automated tests.
+**Live Demo:** https://crm-blue-delta-31.vercel.app/  
+
+A scalable, Spring Boot 3 / Java 21 candidate management application demonstrating clean layered architecture, an **API Gateway** (`Spring Cloud Gateway`), role-based access control (`ADMIN`, `ENTERPRISE`, `CANDIDATE`), dynamic multi-criteria search & filtering, input validation, soft deletes, optimistic locking, Flyway migrations, React UI, and automated tests.
 
 ## Architecture
 
