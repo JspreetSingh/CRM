@@ -307,33 +307,18 @@ export default function CandidateFormModal({
             </div>
 
             {isAdmin && (
-              <div className="form-grid-2">
-                <div className="field">
-                  <label>Pipeline Status</label>
-                  <select
-                    value={form.status}
-                    onChange={(e) => updateField('status', e.target.value)}
-                  >
-                    {CANDIDATE_STATUSES.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div className="field">
-                  <label>Source</label>
-                  <select
-                    value={form.source}
-                    onChange={(e) => updateField('source', e.target.value)}
-                  >
-                    {CANDIDATE_SOURCES.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+              <div className="field">
+                <label>Source</label>
+                <select
+                  value={form.source}
+                  onChange={(e) => updateField('source', e.target.value)}
+                >
+                  {CANDIDATE_SOURCES.map((s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  ))}
+                </select>
               </div>
             )}
 

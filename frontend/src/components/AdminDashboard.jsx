@@ -197,16 +197,29 @@ export default function AdminDashboard({
           <div className="kpi-value">{pageData.totalElements}</div>
         </div>
         <div className="kpi-card">
-          <div className="kpi-label">Screening (this page)</div>
-          <div className="kpi-value">{countByStatus('SCREENING')}</div>
+          <div className="kpi-label">Countries (this page)</div>
+          <div className="kpi-value">
+            {new Set(pageData.content.map((c) => c.locationCountry).filter(Boolean)).size}
+          </div>
         </div>
         <div className="kpi-card">
-          <div className="kpi-label">Interview (this page)</div>
-          <div className="kpi-value">{countByStatus('INTERVIEW')}</div>
+          <div class="kpi-label">Unique Skills (this page)</div>
+          <div className="kpi-value">
+            {new Set(pageData.content.flatMap((c) => c.skills || [])).size}
+          </div>
         </div>
         <div className="kpi-card">
-          <div className="kpi-label">Offered / Hired (this page)</div>
-          <div className="kpi-value">{countByStatus('OFFERED') + countByStatus('HIRED')}</div>
+          <div className="kpi-label">Avg Experience (this page)</div>
+          <div className="kpi-value">
+            {(() => {
+              const vals = pageData.content
+                .map((c) => Number(c.yearsOfExperience))
+                .filter((v) => !Number.isNaN(v) && v > 0);
+              return vals.length
+                ? `${(vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1)}y`
+                : '—';
+            })()}
+          </div>
         </div>
       </div>
 
@@ -239,20 +252,6 @@ export default function AdminDashboard({
         {showFilters && (
           <>
             <div className="filter-advanced">
-              <div className="field">
-                <label>Status</label>
-                <select
-                  value={filters.status}
-                  onChange={(e) => setFilters((p) => ({ ...p, status: e.target.value }))}
-                >
-                  <option value="">All Statuses</option>
-                  {CANDIDATE_STATUSES.map((s) => (
-                    <option key={s} value={s}>
-                      {s}
-                    </option>
-                  ))}
-                </select>
-              </div>
               <div className="field">
                 <label>Source</label>
                 <select
@@ -388,7 +387,6 @@ export default function AdminDashboard({
                     <th>Exp</th>
                     <th>Expected Salary</th>
                     <th>Skills</th>
-                    <th>Status</th>
                     <th style={{ textAlign: 'right' }}>Actions</th>
                   </tr>
                 </thead>
@@ -425,9 +423,6 @@ export default function AdminDashboard({
                             <span className="skill-tag">+{c.skills.length - 3}</span>
                           )}
                         </div>
-                      </td>
-                      <td>
-                        <span className={`status-badge status-${c.status}`}>{c.status}</span>
                       </td>
                       <td>
                         <div className="actions-cell">

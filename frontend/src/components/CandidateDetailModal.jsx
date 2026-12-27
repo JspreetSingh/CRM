@@ -37,7 +37,6 @@ export default function CandidateDetailModal({
 
         <div className="modal-body">
           <div style={{ display: 'flex', gap: 8, marginBottom: 18, flexWrap: 'wrap' }}>
-            <span className={`status-badge status-${candidate.status}`}>{candidate.status}</span>
             <span className="skill-tag">Source: {candidate.source}</span>
             <span className="skill-tag">v{candidate.version ?? 0}</span>
           </div>
