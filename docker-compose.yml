@@ -11,10 +11,51 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U recruit -d recruit_crm"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d recruit_crm"]
       interval: 10s
       timeout: 5s
       retries: 5
+
+  candidate-service:
+    build:
+      context: .
+      dockerfile: candidate-service/Dockerfile
+    container_name: recruit-crm-candidate-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: ${DB_URL:-jdbc:postgresql://postgres:5432/recruit_crm}
+      DB_USERNAME: ${DB_USERNAME:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      JWT_SECRET: ${JWT_SECRET:-recruit-crm-super-secret-signing-key-change-in-production-2026!}
+    ports:
+      - "8081:8081"
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: api-gateway/Dockerfile
+    container_name: recruit-crm-api-gateway
+    depends_on:
+      - candidate-service
+    environment:
+      CANDIDATE_SERVICE_URL: http://candidate-service:8081
+      JWT_SECRET: ${JWT_SECRET:-recruit-crm-super-secret-signing-key-change-in-production-2026!}
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ""
+    container_name: recruit-crm-frontend
+    depends_on:
+      - api-gateway
+    ports:
+      - "5173:80"
 
 volumes:
   pgdata:
